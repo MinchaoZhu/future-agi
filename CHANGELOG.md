@@ -50,6 +50,53 @@ Without them, calls fail with `google_credentials_missing` or `google_cloud_spee
 
 **Deprecation:** the Compose fallback to the runner's own Google settings is planned to be removed in a later release. After that, the `HOSTED_SIMULATOR_GOOGLE_*` keys will be required for Vertex AI and Google voice.
 
+## [1.66.0](https://github.com/future-agi/future-agi/compare/v1.65.0...v1.66.0) (2026-12-07)
+
+
+### Features
+
+* **tracer:** collect prompt and model changes for change explanations ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+
+
+### Bug Fixes
+
+* **accounts:** cap workspace levels granted below organization Admin ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** extend the shared-provider sign-up cap to more large providers ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** give shared free-mail domains their own daily sign-up cap ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** keep a cancelled invite cancelled on invite-link sign-up ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** keep invite level changes on resend to org admins ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** keep organization level changes to org admins on the member role route ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** keep pending invite levels to org admins on every route ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** leave invite create and resend to the shared invite rule ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** lock pending invites on every organization level change ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** lock the role update target with the Owner rows ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** normalise the domain in the work-email check ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** one lock order for invite accept and member role updates ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** re-check a sub-Admin role update under the row locks ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **accounts:** require administering each workspace granted below org Admin ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **annotations:** reach only active queue members in assignment, mentions and mail ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **ci:** clear the three route PR check failures ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **gateway:** keep the provider organization out of Assistants responses ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **model_hub:** accept only organization members as annotation queue users ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **model-hub:** seed missing system evals when the version marker survives a restore ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **observe:** complete the OpenAI quickstart install and setup lines ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **simulate:** treat a stored voice assistant as the current destination ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **telemetry:** gate product events and scope off-cycle cleanup ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **telemetry:** send nothing when usage analytics is off ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **tracer:** give the undated-row probe its own read budget ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **tracer:** satisfy the type checker in the change-event lanes ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **tracer:** send exhaustive metric windows with undated eval rows to the paged sweep ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+
+
+### Performance Improvements
+
+* **ci:** add a kill grace and a step limit to the bounded uv sync ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **ci:** give merge-queue infra timeouts one bounded retry ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **ci:** keep the GCP shard route behaviour-equivalent when it is switched off ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **ci:** pin the GCP shard route to the reviewed runner-workflows commit ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **ci:** route dev merge-group backend shards to the GCP runner pool behind the fork check ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+* **ci:** split the longest skills cohorts and Error Feed legs ([5704767](https://github.com/future-agi/future-agi/commit/5704767e1dd545dd0b0c9f846a3e606ea6230492))
+
 ## [1.65.0](https://github.com/future-agi/future-agi/compare/v1.64.0...v1.65.0) (2026-12-07)
 
 
